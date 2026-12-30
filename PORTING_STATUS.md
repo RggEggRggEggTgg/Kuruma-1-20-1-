@@ -17,19 +17,26 @@ The upstream project currently publishes Minecraft 1.20.1 for Forge, while its F
 ## Work completed in this repository
 
 - Added the initial project README and porting notes.
-- Added `.github/workflows/core-compatibility.yml`. It checks out the upstream repository and runs its `checkCore` Gradle task with Java 17. This is a preliminary shared-core compilation check only; it is not a Fabric mod build.
-- The workflow run has not yet been observed, so its result is unverified.
+- Added a standalone Fabric Loom 1.7.4 project under `fabric-port/`, targeting Minecraft 1.20.1, Fabric Loader, Fabric API, and Java 17.
+- Added a Fabric mod metadata file and a minimal Fabric entry point. It clearly reports that gameplay integration is not complete.
+- Configured the port build to compile the real upstream `core/src/main/java` sources and include upstream core resources. The build fetches a pinned upstream source commit and preserves the upstream GPL-3.0 license in the JAR.
+- Replaced the preliminary core-only workflow with a GitHub Actions workflow that attempts to build this Fabric scaffold and uploads the resulting JAR as an artifact.
+
+## Current verification state
+
+The new workflow has been committed but has **not yet been observed running**. Therefore the Gradle build, remapping, and artifact upload remain unverified.
+
+Even if the scaffold build succeeds, the resulting JAR is **not a playable vehicle mod**. It only proves that the initial Fabric 1.20.1 project can be built with the upstream game-independent core included.
 
 ## Remaining port work
 
-1. Import the upstream GPL-3.0-only source tree and preserve its notices and attribution.
-2. Add a dedicated `versions/1.20.1/fabric/` Loom project targeting Java 17 and Fabric Loader/API for Minecraft 1.20.1.
-3. Reuse the shared vehicle physics and assets rather than replacing them with a simplified simulation.
-4. Port the 1.20.1 Forge integration to Fabric API equivalents: initialization, registries, networking, entity registration, client rendering, key mappings, screens, resource loading, particles, sounds, and configuration.
+1. Resolve any Gradle/Loom or upstream-core compilation issues revealed by the first CI run.
+2. Port the 1.20.1 Forge entity implementation to Fabric: vehicle entity, physics tick integration, collision, persistence, and synchronization.
+3. Port item and creative-tab registration, networking, configuration, server lifecycle/tick hooks, commands, and datapack reload listeners.
+4. Port client rendering, model/animation handling, particles, sounds, key mappings, tuning screens, and input handling.
 5. Keep upstream car-pack data and identifiers compatible where possible.
-6. Add a real remapped Fabric JAR build workflow.
-7. Validate the JAR in a Minecraft 1.20.1 Fabric client and dedicated server before calling it usable.
+6. Add client/server test coverage and verify driving, suspension, grip, collisions, multiplayer synchronization, and car-pack loading in Minecraft 1.20.1 Fabric.
 
 ## Current release status
 
-This repository does **not** yet contain the upstream source tree, a completed Fabric 1.20.1 implementation, or a downloadable JAR. The new CI workflow checks only upstream shared-core compilation. No successful mod build or in-game test has been claimed.
+This repository now contains a **build scaffold**, not a completed port. No playable Fabric 1.20.1 release or successful CI build has been claimed.
