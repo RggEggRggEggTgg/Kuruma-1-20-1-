@@ -1,6 +1,6 @@
 # Kuruma Fabric 1.20.1 Port
 
-**Status: porting scaffold only — not yet a working mod or downloadable JAR.**
+**Status: build scaffold only — not yet a playable mod.**
 
 This repository is intended to host a Fabric 1.20.1 adaptation of [Kuruma](https://modrinth.com/project/kuruma), originally developed by [jdmmc](https://github.com/jdmmc/kuruma).
 
@@ -15,7 +15,7 @@ Bring Kuruma's existing vehicle simulation to Minecraft 1.20.1 on Fabric while r
 - existing vehicle models, parts and car-pack format
 - multiplayer synchronization
 
-This is a compatibility port, not a claim that those features have already been implemented here.
+These are target features, not features already implemented in this repository.
 
 ## Upstream and license
 
@@ -23,17 +23,16 @@ This is a compatibility port, not a claim that those features have already been 
 - Upstream project: https://modrinth.com/project/kuruma
 - License: GPL-3.0-only
 
-This project is intended to remain GPL-3.0-only. Original copyright and license notices must be preserved, and modifications must be clearly identified. See the upstream repository for the authoritative source and license text.
+Original copyright and license notices must be preserved. Modified files and dates must be identified. See the upstream repository for authoritative source and licensing information.
 
 ## Target environment
 
 - Minecraft 1.20.1
-- Fabric Loader
-- Fabric API
+- Fabric Loader and Fabric API
 - Java 17
 
 ## Current status
 
-The upstream project currently has a Forge 1.20.1 implementation and a Fabric 1.21.1 implementation. The port requires adapting the Fabric loader integration and Minecraft-version-specific APIs to 1.20.1; simply renaming a JAR or changing its metadata is not sufficient.
+The repository now has a standalone Fabric Loom build scaffold that compiles against the upstream shared physics/core source. Its minimal entry point does not register vehicles or implement gameplay. A successful scaffold build would not mean the mod is playable.
 
-No release JAR is available until the port compiles and is tested in-game.
+The first GitHub Actions build is not yet verified. The next stage is to port the 1.20.1 vehicle entity, simulation tick, rendering, controls, networking, and data loading from the existing Forge implementation to Fabric.
