@@ -28,8 +28,15 @@ dependencies {
 // The CI workflow checks out the original Kuruma repository beside this project.
 // Compile the real upstream physics/core source instead of substituting a mock simulation.
 def upstreamRoot = rootProject.file("../upstream-kuruma")
+// Shared simulation plus the upstream loader-neutral 1.21.1 Minecraft layer and its
+// Fabric adapter. The latter two are the source basis being backported to 1.20.1;
+// CI will expose API incompatibilities so they can be handled explicitly.
 sourceSets.main.java.srcDir new File(upstreamRoot, "core/src/main/java")
 sourceSets.main.resources.srcDir new File(upstreamRoot, "core/src/main/resources")
+sourceSets.main.java.srcDir new File(upstreamRoot, "versions/1.21.1/common/src/main/java")
+sourceSets.main.resources.srcDir new File(upstreamRoot, "versions/1.21.1/common/src/main/resources")
+sourceSets.main.java.srcDir new File(upstreamRoot, "versions/1.21.1/fabric/src/main/java")
+sourceSets.main.resources.srcDir new File(upstreamRoot, "versions/1.21.1/fabric/src/main/resources")
 
 processResources {
     inputs.property "version", project.version
