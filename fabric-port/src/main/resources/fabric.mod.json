@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "kurumamod",
+  "version": "${version}",
+  "name": "KurumaMod (Fabric 1.20.1 Port)",
+  "description": "Porting scaffold for the Kuruma vehicle simulation. This build is not yet gameplay-complete.",
+  "authors": ["Deexel", "RggEggRggEggTgg (port work)"],
+  "contact": {
+    "homepage": "https://modrinth.com/project/kuruma",
+    "sources": "https://github.com/RggEggRggEggTgg/Kuruma-1-20-1-"
+  },
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.jdmmc.kurumamod.KurumaFabricPort"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
