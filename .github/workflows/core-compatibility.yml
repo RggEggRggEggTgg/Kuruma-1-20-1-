@@ -1,0 +1,41 @@
+name: Upstream physics core check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/core-compatibility.yml"
+      - "PORTING_NOTES.md"
+      - "PORTING_STATUS.md"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  compile-upstream-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Check out port repository
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream Kuruma source
+        run: git clone --depth 1 https://github.com/jdmmc/kuruma.git upstream-kuruma
+
+      - name: Compile upstream game-independent physics core
+        working-directory: upstream-kuruma
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon checkCore
+
+      - name: Explain scope
+        run: |
+          echo "The upstream core compilation passed."
+          echo "This checks only the shared Java physics/core source."
+          echo "It does NOT build a Minecraft 1.20.1 Fabric mod or produce a JAR.";
