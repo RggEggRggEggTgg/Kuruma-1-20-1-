@@ -1,6 +1,6 @@
 # Fabric 1.20.1 port notes
 
-This document records verified upstream structure and the implementation work still required. It is not evidence of a completed port.
+This document records verified upstream structure and the implementation work still required. A build scaffold is not evidence of a completed port.
 
 ## Verified upstream layout
 
@@ -12,19 +12,28 @@ This document records verified upstream structure and the implementation work st
 
 The upstream root Gradle settings include Forge 1.20.1, NeoForge 1.21.1, Fabric 1.21.1, and a feedback add-on. There is no upstream Fabric 1.20.1 subproject.
 
-## Porting approach
+## Scaffold added
 
-1. Bring the upstream GPL-3.0-only source and its license notices into this repository, preserving attribution and marking all changes.
-2. Create a dedicated `versions/1.20.1/fabric` Loom project using Java 17 and Minecraft 1.20.1-compatible Fabric Loader/API versions.
-3. Reuse `core` physics/resources where their APIs permit it; do not rewrite the vehicle simulation as a simplified imitation.
-4. Port the 1.20.1 Forge integration to Fabric API equivalents. Key areas include entity/item/creative-tab registration, config loading, networking, server lifecycle/tick events, datapack reload listeners, renderer/model registration, particle providers, sound registration, client screens, and key/input hooks.
-5. Add Fabric 1.20.1 metadata and mixin configuration, then build with GitHub Actions.
-6. Test in a Fabric 1.20.1 client and dedicated server, including vehicle spawning, driving, collision, suspension, wheel grip, multiplayer sync, resource reload, and car-pack loading.
+- `fabric-port/` is a standalone Fabric Loom 1.7.4 project targeting Minecraft 1.20.1 and Java 17.
+- It uses Fabric Loader 0.15.11 and Fabric API 0.92.2+1.20.1.
+- The CI workflow checks out a pinned upstream Kuruma revision, compiles the actual shared `core/` Java sources and resources alongside the Fabric entry point, and uploads a clearly named port-skeleton JAR.
+- The entry point is intentionally minimal and logs that the vehicle gameplay port is incomplete.
+- The upstream GPL-3.0 license is copied into the built JAR.
+
+This scaffold does not yet register or spawn cars. It does not implement vehicle physics ticking, rendering, controls, collision, networking, or car-pack loading. Do not install or describe the skeleton artifact as a playable mod.
 
 ## API compatibility warning
 
-The upstream Fabric entry point imports 1.21.1-era Minecraft/Fabric APIs (for example, `ResourceLocation.fromNamespaceAndPath` and the newer Fabric lifecycle/resource APIs). These must not be copied blindly into 1.20.1. The 1.20.1 Forge integration is the reference for Minecraft-side behavior, while the 1.21.1 Fabric integration is the reference for Fabric-side event wiring.
+The upstream Fabric entry point imports 1.21.1-era Minecraft/Fabric APIs (for example, `ResourceLocation.fromNamespaceAndPath` and newer Fabric lifecycle/resource APIs). These must not be copied blindly into 1.20.1. The 1.20.1 Forge integration is the reference for Minecraft-side behavior, while the 1.21.1 Fabric integration is the reference for Fabric-side event wiring.
 
-## Current repository status
+## Next implementation stages
 
-This repository still contains only the initial scaffold and porting notes. It does not yet contain the upstream source tree, a Fabric 1.20.1 implementation, a build workflow, or a downloadable JAR. No successful build or in-game test has been claimed.
+1. Run the scaffold CI build and fix actual compiler/remapping errors.
+2. Port the vehicle entity and physics tick bridge from the 1.20.1 Forge integration to Fabric 1.20.1.
+3. Port registries, item/creative tab, config, networking, lifecycle events, commands, and data reload listeners.
+4. Port client renderers, models, particles, sounds, controls, and tuning screens.
+5. Test on a Minecraft 1.20.1 Fabric client and dedicated server, including vehicle spawning, driving, collision, suspension, wheel grip, multiplayer sync, resource reload, and car-pack loading.
+
+## License
+
+Upstream Kuruma is GPL-3.0-only. Preserve original copyright/license notices, include the license text with redistributed builds, and mark modified files and dates.
