@@ -1,6 +1,6 @@
 # Porting status
 
-Date: 2026-12-30
+Date: 2026-12-31
 
 ## Verified upstream layout
 
@@ -17,7 +17,8 @@ The upstream project currently publishes Minecraft 1.20.1 for Forge, while its F
 ## Work completed in this repository
 
 - Added a standalone Fabric Loom 1.7.4 project under fabric-port/, targeting Minecraft 1.20.1, Fabric Loader, Fabric API, and Java 17.
-- Added a Fabric mod metadata file and a minimal Fabric entry point. It clearly reports that gameplay integration is not complete.
+- Added Fabric mod metadata and a Fabric entry point.
+- Added Fabric 1.20.1 adapters for Kuruma's server-side car-type and car-part data-pack reload listeners, plus Minecraft/core identifier conversion.
 - Configured the build to compile the actual upstream core Java sources and include core resources. It deliberately excludes the 1.21.1 Minecraft/Fabric adapters because their game APIs must be backported before they can be compiled for 1.20.1.
 - Added a JUnit smoke test that advances the real upstream CarPhysics implementation for five simulated seconds on flat ground and checks for non-finite state.
 - Updated Fabric API to 0.92.13+1.20.1, the latest 1.20.1 version shown in the December 2026 release listing.
@@ -41,4 +42,4 @@ Even if the scaffold build succeeds, the resulting JAR is not a playable vehicle
 
 ## Current release status
 
-This repository contains a build and physics-test scaffold, not a completed port. No playable Fabric 1.20.1 release or successful CI build has been claimed.
+This repository contains a build and physics-test scaffold, not a completed port. No playable Fabric 1.20.1 release has been produced. A successful CI build exists, but it is still a scaffold artifact rather than a playable mod.
