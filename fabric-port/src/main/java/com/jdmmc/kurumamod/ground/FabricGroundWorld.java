@@ -86,7 +86,7 @@ public final class FabricGroundWorld implements GroundSensor.World {
 
         // Continue through collision boxes that touch the current top, as the
         // core expects one uninterrupted solid column rather than a single block.
-        for (int blockY = (int) Math.floor(top); blockY < level.getMaxBuildHeight(); blockY++) {
+        int nextBlockY = (int) Math.floor(top);\n        if (top - nextBlockY > EDGE_EPSILON) {\n            nextBlockY++;\n        }\n        for (int blockY = nextBlockY; blockY < level.getMaxBuildHeight(); blockY++) {
             double extendedTop = top;
             for (net.minecraft.world.phys.AABB box : collisionBoxes(blockX, blockY, blockZ)) {
                 if (localX >= box.minX - EDGE_EPSILON && localX <= box.maxX + EDGE_EPSILON
