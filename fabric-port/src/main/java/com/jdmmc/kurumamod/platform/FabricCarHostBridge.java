@@ -23,11 +23,13 @@ public abstract class FabricCarHostBridge implements CarHost {
     protected final Entity vehicle;
     protected final Level level;
     private final GroundSensor.World groundWorld;
+    private final FabricBlockFieldCollector blockCollector;
 
     protected FabricCarHostBridge(Entity vehicle, GroundSensor.World groundWorld) {
         this.vehicle = Objects.requireNonNull(vehicle, "vehicle");
         this.level = vehicle.level();
         this.groundWorld = Objects.requireNonNull(groundWorld, "groundWorld");
+        this.blockCollector = new FabricBlockFieldCollector(vehicle);
         if (groundWorld == this) {
             throw new IllegalArgumentException("A car host cannot delegate ground queries to itself");
         }
@@ -98,8 +100,10 @@ public abstract class FabricCarHostBridge implements CarHost {
     @Override public abstract boolean simulatedOnThisClient();
     @Override public abstract boolean simulatedHere();
     @Override public abstract CarSync synced();
-    @Override public abstract boolean rainingHere();
-    @Override public abstract void collectBlocks(BlockField field, double[] area, double x, double z);
+    @Override public final boolean rainingHere() { return level.isRainingAt(vehicle.blockPosition()); }
+    @Override public final void collectBlocks(BlockField field, double[] area, double x, double z) {
+        blockCollector.collect(field, area, x, z);
+    }
     @Override public abstract Move moveWithCars(double dx, double dy, double dz);
     @Override public abstract com.jdmmc.kurumamod.car.CarCore carCore();
     @Override public abstract void pushCar(CarHost other, float dx, float dz, float dYawRate);
