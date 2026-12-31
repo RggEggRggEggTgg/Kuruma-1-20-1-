@@ -14,7 +14,8 @@ public final class KurumaFabricPort implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        KurumaEntities.register();
         FabricDataReloads.register();
-        LOGGER.info("Kuruma Fabric 1.20.1: registered server data-pack loaders.");
+        LOGGER.info("Kuruma Fabric 1.20.1: registered the car entity and server data-pack loaders.");
     }
 }
